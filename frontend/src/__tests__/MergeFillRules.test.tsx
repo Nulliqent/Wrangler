@@ -152,7 +152,7 @@ describe('Merge Fill Rules confirmation workflow, overrides & Step 2 gating (#13
   async function uploadWorkbookInStep2(user: ReturnType<typeof userEvent.setup>) {
     render(<App />);
     await screen.findByDisplayValue('Regional Catalog');
-    await user.click(screen.getByRole('button', { name: /2\. upload & tables/i }));
+    await user.click(screen.getByRole('button', { name: /2\.\s*upload & tables/i }));
 
     const fileInput = screen.getByLabelText(/upload \.xlsx source files/i);
     const file = new File(['xlsx'], 'regional_catalog.xlsx', {
@@ -172,7 +172,7 @@ describe('Merge Fill Rules confirmation workflow, overrides & Step 2 gating (#13
     await uploadWorkbookInStep2(user);
 
     const banner = screen.getByTestId('merge-confirmation-banner');
-    expect(banner).toHaveStyle({ backgroundColor: 'var(--ms-warning-soft)' });
+    expect(banner.style.backgroundColor).toBe('var(--ms-warning-soft)');
     expect(banner).toHaveTextContent(/4 unconfirmed merged regions/i);
     expect(banner).toHaveTextContent(/3 vertical, 1 horizontal/i);
 
@@ -206,10 +206,8 @@ describe('Merge Fill Rules confirmation workflow, overrides & Step 2 gating (#13
     expect(within(anchorCell).getByText('V')).toBeInTheDocument();
 
     expect(followerCell).toHaveTextContent('EMEA');
-    expect(followerCell).toHaveStyle({
-      backgroundColor: 'var(--ms-primary-soft)',
-      fontStyle: 'italic',
-    });
+    expect(followerCell.style.backgroundColor).toBe('var(--ms-primary-soft)');
+    expect(followerCell.style.fontStyle).toBe('italic');
     expect(within(followerCell).queryByText('V')).not.toBeInTheDocument();
 
     // Banner & left-rail badge now reflect only 1 remaining unconfirmed horizontal region; Next Step still disabled
@@ -221,7 +219,7 @@ describe('Merge Fill Rules confirmation workflow, overrides & Step 2 gating (#13
     // Confirm horizontal merges as Ignore row -> Catalog fully confirmed, Next Step unlocks
     await user.click(within(horizontalGroup).getByRole('button', { name: /ignore row/i }));
 
-    expect(banner).toHaveStyle({ backgroundColor: 'var(--ms-success-soft)' });
+    expect(banner.style.backgroundColor).toBe('var(--ms-success-soft)');
     expect(banner).toHaveTextContent(/merge fill rules confirmed/i);
     expect(screen.queryByTitle(/unconfirmed merged region\(s\)/)).not.toBeInTheDocument();
     expect(nextStepBtn).toBeEnabled();
@@ -286,10 +284,8 @@ describe('Merge Fill Rules confirmation workflow, overrides & Step 2 gating (#13
     // A4:A5 follower cell is filled in italic primary-soft while A2:A3 remains blank
     const apacCells = screen.getAllByTitle('APAC · Merged A4:A5 (fill)');
     expect(apacCells).toHaveLength(2);
-    expect(apacCells[1]).toHaveStyle({
-      backgroundColor: 'var(--ms-primary-soft)',
-      fontStyle: 'italic',
-    });
+    expect(apacCells[1].style.backgroundColor).toBe('var(--ms-primary-soft)');
+    expect(apacCells[1].style.fontStyle).toBe('italic');
     expect(screen.getByTitle('(empty) · Merged A2:A3 (keep_blank)')).toHaveTextContent('—');
 
     // Per-region override on horizontal merge A6:C6 -> ignore_row

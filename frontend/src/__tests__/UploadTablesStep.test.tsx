@@ -81,7 +81,7 @@ const PREVIEW_Q4: SheetPreview = {
 
 describe('Step 2: Upload & Tables', () => {
   beforeEach(() => {
-    vi.clearAllMocks();
+    vi.resetAllMocks();
     localStorage.clear();
     mockedApi.listSchemas.mockResolvedValue([SAMPLE_SCHEMA]);
   });
@@ -89,7 +89,7 @@ describe('Step 2: Upload & Tables', () => {
   async function goToStep2(user: ReturnType<typeof userEvent.setup>) {
     render(<App />);
     await screen.findByDisplayValue('Product Catalog');
-    await user.click(screen.getByRole('button', { name: /2\. upload & tables/i }));
+    await user.click(screen.getByRole('button', { name: /2\.\s*upload & tables/i }));
   }
 
   it('uploads multiple .xlsx Source Files, toggles worksheets across files, and preserves state across steps', async () => {
@@ -135,9 +135,9 @@ describe('Step 2: Upload & Tables', () => {
     expect(archiveCheckbox).toBeChecked();
 
     // Navigate away to Step 1 and back to Step 2 — uploaded files & selections persist
-    await user.click(screen.getByRole('button', { name: /1\. target schema/i }));
+    await user.click(screen.getByRole('button', { name: /1\.\s*target schema/i }));
     expect(screen.getByDisplayValue('Product Catalog')).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: /2\. upload & tables/i }));
+    await user.click(screen.getByRole('button', { name: /2\.\s*upload & tables/i }));
 
     expect(screen.getByText('vendor_a.xlsx')).toBeInTheDocument();
     expect(screen.getByText('vendor_b.xlsx')).toBeInTheDocument();
@@ -378,20 +378,20 @@ describe('Step 2: Upload & Tables', () => {
     const verticalAnchorCell = await screen.findByTitle(/EMEA · Merged A4:A5 \(unconfirmed\)/);
     expect(within(verticalAnchorCell).getByText('EMEA')).toBeInTheDocument();
     expect(within(verticalAnchorCell).getByText('V')).toBeInTheDocument();
-    expect(verticalAnchorCell).toHaveStyle({ backgroundColor: 'var(--ms-warning-soft)' });
+    expect(verticalAnchorCell.style.backgroundColor).toBe('var(--ms-warning-soft)');
 
     // Non-anchor cell of vertical merge A4:A5 is highlighted in amber and NOT silently filled
     const verticalFollowerCell = screen.getByTitle(/\(empty\) · Merged A4:A5 \(unconfirmed\)/);
     expect(within(verticalFollowerCell).getByText('—')).toBeInTheDocument();
     expect(within(verticalFollowerCell).queryByText('EMEA')).not.toBeInTheDocument();
     expect(within(verticalFollowerCell).queryByText('V')).not.toBeInTheDocument();
-    expect(verticalFollowerCell).toHaveStyle({ backgroundColor: 'var(--ms-warning-soft)' });
+    expect(verticalFollowerCell.style.backgroundColor).toBe('var(--ms-warning-soft)');
 
     // Anchor cell of horizontal merge A6:C6 displays H badge in amber
     const horizontalAnchorCell = screen.getByTitle(/--- APAC --- · Merged A6:C6 \(unconfirmed\)/);
     expect(within(horizontalAnchorCell).getByText('--- APAC ---')).toBeInTheDocument();
     expect(within(horizontalAnchorCell).getByText('H')).toBeInTheDocument();
-    expect(horizontalAnchorCell).toHaveStyle({ backgroundColor: 'var(--ms-warning-soft)' });
+    expect(horizontalAnchorCell.style.backgroundColor).toBe('var(--ms-warning-soft)');
 
     // Changing header_row to 5 re-fetches preview and drops A4:A5 while keeping A6:C6
     await user.click(screen.getByRole('button', { name: /select row 5 as header/i }));

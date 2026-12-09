@@ -41,7 +41,7 @@ def _parse_content_length(headers: list[tuple[bytes, bytes]]) -> int | None:
 
 async def _send_payload_too_large(scope: dict[str, Any], receive: Any, send: Any) -> None:
     response = JSONResponse(
-        status_code=status.HTTP_413_REQUEST_ENTITY_TOO_LARGE,
+        status_code=status.HTTP_413_CONTENT_TOO_LARGE,
         content={"detail": "Request body exceeds the 25 MiB limit."},
     )
     await response(scope, receive, send)
@@ -164,7 +164,7 @@ def create_app(
     @application.exception_handler(RecursionError)
     def handle_recursion_error(_request: Request, _exc: RecursionError) -> JSONResponse:
         return JSONResponse(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             content={"detail": "Sample JSON is too deeply nested."},
         )
 

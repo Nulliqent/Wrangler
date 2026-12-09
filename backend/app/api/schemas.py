@@ -63,7 +63,7 @@ def infer_schema(payload: InferSchemaRequestDTO) -> dict[str, Any]:
         fields = infer_fields_from_sample(payload.sample)
     except (ValueError, RecursionError) as exc:
         detail = "Sample JSON is too deeply nested." if isinstance(exc, RecursionError) else str(exc)
-        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=detail) from exc
+        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_CONTENT, detail=detail) from exc
     return {"fields": fields}
 
 

@@ -19,7 +19,7 @@ async def _read_bounded(file: UploadFile) -> bytes:
         total += len(chunk)
         if total > MAX_XLSX_UPLOAD_BYTES:
             raise HTTPException(
-                status_code=status.HTTP_413_REQUEST_ENTITY_TOO_LARGE,
+                status_code=status.HTTP_413_CONTENT_TOO_LARGE,
                 detail="Source File exceeds the 25 MiB upload limit.",
             )
         chunks.append(chunk)
@@ -99,7 +99,7 @@ async def upload_source_file(request: Request, file: UploadFile = File(...)) -> 
         sheets = inspect_workbook_bytes(content)
     except InvalidWorkbookError as exc:
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             detail=str(exc),
         ) from exc
 
@@ -151,7 +151,7 @@ def get_sheet_preview(
         ) from exc
     except (InvalidWorkbookError, ValueError) as exc:
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             detail=str(exc),
         ) from exc
 

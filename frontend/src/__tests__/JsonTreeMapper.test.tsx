@@ -115,7 +115,7 @@ describe('Step 3: Interactive JSON-Tree Mapper & View Toggle', () => {
     render(<App />);
     await screen.findByDisplayValue('Order Record');
 
-    await user.click(screen.getByRole('button', { name: /2\. upload & tables/i }));
+    await user.click(screen.getByRole('button', { name: /2\.\s*upload & tables/i }));
     const fileInput = screen.getByLabelText(/upload \.xlsx source files/i);
     const f1 = new File(['xlsx-a'], 'orders_q1.xlsx', {
       type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
@@ -128,7 +128,7 @@ describe('Step 3: Interactive JSON-Tree Mapper & View Toggle', () => {
     });
     await user.click(returnsCheckbox);
 
-    await user.click(screen.getByRole('button', { name: /3\. map fields/i }));
+    await user.click(screen.getByRole('button', { name: /3\.\s*map fields/i }));
   }
 
   it('defaults to Table Pipeline and toggles to JSON-Tree rendering nested braces, line numbers, and leaf keys', async () => {

@@ -133,8 +133,8 @@ describe('Wrangler 4-Step Shell & Target Schema Builder', () => {
     expect(screen.getByDisplayValue('item.code')).toBeInTheDocument();
 
     // Navigate to Step 2 and back to Step 1: editor must remain populated
-    await user.click(screen.getByRole('button', { name: /2\. upload & tables/i }));
-    await user.click(screen.getByRole('button', { name: /1\. target schema/i }));
+    await user.click(screen.getByRole('button', { name: /2\.\s*upload & tables/i }));
+    await user.click(screen.getByRole('button', { name: /1\.\s*target schema/i }));
     expect(screen.getByDisplayValue('Vendor Feed')).toBeInTheDocument();
     expect(screen.getByDisplayValue('item.code')).toBeInTheDocument();
 

@@ -125,7 +125,7 @@ describe('Multi-file auto-selection (Step 2) and Output Scope (Step 4)', () => {
   async function openStep2(user: User) {
     render(<App />);
     await screen.findByDisplayValue('Unified Orders');
-    await user.click(screen.getByRole('button', { name: /2\. upload & tables/i }));
+    await user.click(screen.getByRole('button', { name: /2\.\s*upload & tables/i }));
     return screen.getByLabelText(/upload \.xlsx source files/i);
   }
 
@@ -173,7 +173,7 @@ describe('Multi-file auto-selection (Step 2) and Output Scope (Step 4)', () => {
     expect(screen.getByLabelText(/header row/i)).toHaveValue(1);
 
     // Archive keeps its header row 2 in the Step 4 payload.
-    await user.click(screen.getByRole('button', { name: /4\. preview & export/i }));
+    await user.click(screen.getByRole('button', { name: /4\.\s*preview & export/i }));
     await waitFor(() => expect(mockedApi.previewTransform).toHaveBeenCalled());
     const payload = mockedApi.previewTransform.mock.calls.at(-1)![0];
     expect(payload.tables.find((t) => t.sheet === 'Archive')?.header_row).toBe(2);
@@ -188,7 +188,7 @@ describe('Multi-file auto-selection (Step 2) and Output Scope (Step 4)', () => {
     await user.upload(screen.getByLabelText(/upload \.xlsx source files/i), xlsx('orders_us.xlsx'));
     await waitFor(() => expect(mockedApi.uploadSourceFile).toHaveBeenCalledTimes(2));
 
-    await user.click(screen.getByRole('button', { name: /4\. preview & export/i }));
+    await user.click(screen.getByRole('button', { name: /4\.\s*preview & export/i }));
     await waitFor(() => expect(mockedApi.previewTransform).toHaveBeenCalled());
     expect(lastTables(mockedApi.previewTransform)).toEqual(['upload-a::US']);
   });
@@ -241,7 +241,7 @@ describe('Multi-file auto-selection (Step 2) and Output Scope (Step 4)', () => {
     release(FILE_B);
     await waitFor(() => expect(checkbox('EU', 'orders_eu\\.xlsx')).toBeChecked());
 
-    await user.click(screen.getByRole('button', { name: /4\. preview & export/i }));
+    await user.click(screen.getByRole('button', { name: /4\.\s*preview & export/i }));
     await waitFor(() => expect(mockedApi.previewTransform).toHaveBeenCalled());
     const tables = mockedApi.previewTransform.mock.calls.at(-1)![0].tables;
     expect(tables.map((t) => [t.sheet, t.header_row])).toEqual([
@@ -353,7 +353,7 @@ describe('Multi-file auto-selection (Step 2) and Output Scope (Step 4)', () => {
       const input = await openStep2(user);
       await user.upload(input, names.map(xlsx));
       await waitFor(() => expect(checkbox('US', 'orders_us\\.xlsx')).toBeChecked());
-      await user.click(screen.getByRole('button', { name: /4\. preview & export/i }));
+      await user.click(screen.getByRole('button', { name: /4\.\s*preview & export/i }));
       await waitFor(() => expect(mockedApi.previewTransform).toHaveBeenCalled());
       return screen.getByRole('combobox', { name: /output scope/i });
     }
@@ -365,7 +365,7 @@ describe('Multi-file auto-selection (Step 2) and Output Scope (Step 4)', () => {
       await user.upload(input, [xlsx('orders_us.xlsx'), xlsx('orders_apac.xlsx')]);
       await waitFor(() => expect(checkbox('APAC', 'orders_apac\\.xlsx')).toBeChecked());
       await user.click(checkbox('Archive', 'orders_us\\.xlsx'));
-      await user.click(screen.getByRole('button', { name: /4\. preview & export/i }));
+      await user.click(screen.getByRole('button', { name: /4\.\s*preview & export/i }));
       const select = await screen.findByRole('combobox', { name: /output scope/i });
 
       expect(select).toHaveValue('all');
@@ -417,7 +417,7 @@ describe('Multi-file auto-selection (Step 2) and Output Scope (Step 4)', () => {
       await user.upload(input, xlsx('orders_us.xlsx'));
       await screen.findByText('orders_us.xlsx');
       await user.click(checkbox('Archive', 'orders_us\\.xlsx'));
-      await user.click(screen.getByRole('button', { name: /4\. preview & export/i }));
+      await user.click(screen.getByRole('button', { name: /4\.\s*preview & export/i }));
       const select = await screen.findByRole('combobox', { name: /output scope/i });
 
       await user.click(screen.getByRole('button', { name: /download \.json/i }));
@@ -512,10 +512,10 @@ describe('Multi-file auto-selection (Step 2) and Output Scope (Step 4)', () => {
         expect(lastTables(mockedApi.previewTransform)).toEqual(['upload-b::EU']),
       );
 
-      await user.click(screen.getByRole('button', { name: /2\. upload & tables/i }));
+      await user.click(screen.getByRole('button', { name: /2\.\s*upload & tables/i }));
       await user.click(screen.getByRole('button', { name: /remove orders_eu\.xlsx/i }));
       await waitFor(() => expect(mockedApi.deleteSourceFile).toHaveBeenCalledWith('upload-b'));
-      await user.click(screen.getByRole('button', { name: /4\. preview & export/i }));
+      await user.click(screen.getByRole('button', { name: /4\.\s*preview & export/i }));
 
       const again = await screen.findByRole('combobox', { name: /output scope/i });
       expect(again).toHaveValue('all');

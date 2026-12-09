@@ -1415,7 +1415,7 @@ describe('Excel Step 4 → JSON Compare handoff (#21)', () => {
       await screen.findByDisplayValue('Unified Orders');
     }
 
-    await user.click(screen.getByRole('button', { name: /2\. upload & tables/i }));
+    await user.click(screen.getByRole('button', { name: /2\.\s*upload & tables/i }));
     const xlsxInput = screen.getByLabelText(/upload \.xlsx source files/i);
     await user.upload(
       xlsxInput,
@@ -1426,12 +1426,12 @@ describe('Excel Step 4 → JSON Compare handoff (#21)', () => {
     await screen.findByText('orders.xlsx');
 
     if (options?.configureStep3Mapping) {
-      await user.click(screen.getByRole('button', { name: /3\. map fields/i }));
+      await user.click(screen.getByRole('button', { name: /3\.\s*map fields/i }));
       await user.selectOptions(screen.getByLabelText(/source column 1 for order\.id/i), 'OrderID');
       await user.selectOptions(screen.getByLabelText(/casing for order\.id/i), 'upper');
     }
 
-    await user.click(screen.getByRole('button', { name: /4\. preview & export/i }));
+    await user.click(screen.getByRole('button', { name: /4\.\s*preview & export/i }));
   }
 
   it('smart-defaults to Baseline JSON (A) when empty, Comparison JSON (B) when A has data, forwards active export mode, and runs Compare Key diff', async () => {
@@ -1509,7 +1509,7 @@ describe('Excel Step 4 → JSON Compare handoff (#21)', () => {
 
     // Complete Steps 1-4 in Excel → JSON
     await user.click(screen.getByRole('button', { name: /excel → json/i }));
-    await user.click(screen.getByRole('button', { name: /2\. upload & tables/i }));
+    await user.click(screen.getByRole('button', { name: /2\.\s*upload & tables/i }));
     await user.upload(
       screen.getByLabelText(/upload \.xlsx source files/i),
       new File(['xlsx'], 'orders.xlsx', {
@@ -1517,7 +1517,7 @@ describe('Excel Step 4 → JSON Compare handoff (#21)', () => {
       }),
     );
     await screen.findByText('orders.xlsx');
-    await user.click(screen.getByRole('button', { name: /4\. preview & export/i }));
+    await user.click(screen.getByRole('button', { name: /4\.\s*preview & export/i }));
     await screen.findByText('ORD-1');
 
     // Explicit Comparison (B) loads directly into Comparison JSON (B) even when A is empty/whitespace
@@ -1587,8 +1587,8 @@ describe('Excel Step 4 → JSON Compare handoff (#21)', () => {
 
     // 2. When totalRows > 0 and exportTransform is pending, all export/compare controls are disabled; errors stay in Step 4
     mockedApi.previewTransform.mockResolvedValue(HANDOFF_PREVIEW_RESPONSE);
-    await user.click(screen.getByRole('button', { name: /2\. upload & tables/i }));
-    await user.click(screen.getByRole('button', { name: /4\. preview & export/i }));
+    await user.click(screen.getByRole('button', { name: /2\.\s*upload & tables/i }));
+    await user.click(screen.getByRole('button', { name: /4\.\s*preview & export/i }));
     await screen.findByText('ORD-1');
 
     let rejectExport!: (reason?: unknown) => void;
@@ -1664,17 +1664,17 @@ describe('Excel Step 4 → JSON Compare handoff (#21)', () => {
     );
 
     // Step 3 Field Mappings remain preserved
-    await user.click(screen.getByRole('button', { name: /3\. map fields/i }));
+    await user.click(screen.getByRole('button', { name: /3\.\s*map fields/i }));
     expect(screen.getByLabelText(/source column 1 for order\.id/i)).toHaveValue('OrderID');
     expect(screen.getByLabelText(/casing for order\.id/i)).toHaveValue('upper');
 
     // Step 2 Source Files and checked Source Tables remain preserved
-    await user.click(screen.getByRole('button', { name: /2\. upload & tables/i }));
+    await user.click(screen.getByRole('button', { name: /2\.\s*upload & tables/i }));
     expect(screen.getByText('orders.xlsx')).toBeInTheDocument();
     expect(screen.getByRole('checkbox', { name: /include orders from orders\.xlsx/i })).toBeChecked();
 
     // Step 1 selected Target Schema remains preserved
-    await user.click(screen.getByRole('button', { name: /1\. target schema/i }));
+    await user.click(screen.getByRole('button', { name: /1\.\s*target schema/i }));
     expect(screen.getByDisplayValue('Unified Orders')).toBeInTheDocument();
   });
 });
@@ -2169,7 +2169,7 @@ describe('JSON Compare: Bounded scroll & sticky header on Record Diff Table (#30
 
     const thead = table.querySelector('thead')!;
     expect(thead).toHaveClass('sticky', 'top-0', 'z-10');
-    expect(thead).toHaveStyle({ backgroundColor: 'var(--ms-surface-subtle)' });
+    expect(thead.style.backgroundColor).toBe('var(--ms-surface-subtle)');
     expect(within(thead).getByRole('columnheader', { name: /compare key/i })).toBeInTheDocument();
     expect(within(thead).getByRole('columnheader', { name: /^status$/i })).toBeInTheDocument();
     expect(within(thead).getByRole('columnheader', { name: /field changes/i })).toBeInTheDocument();

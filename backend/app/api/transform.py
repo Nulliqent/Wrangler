@@ -122,7 +122,7 @@ def _resolve_target_fields(
             )
         return [TargetFieldSpec(**f) for f in schema["fields"]]
     raise HTTPException(
-        status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+        status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
         detail="Either schema_id or fields must be provided.",
     )
 
@@ -149,7 +149,7 @@ def _transform_single_table(
     except KeyError as exc:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)) from exc
     except (InvalidWorkbookError, ValueError) as exc:
-        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=str(exc)) from exc
+        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_CONTENT, detail=str(exc)) from exc
 
     table_id = f"{table.upload_id}::{table.sheet}"
     source_file = table.source_file or table.upload_id

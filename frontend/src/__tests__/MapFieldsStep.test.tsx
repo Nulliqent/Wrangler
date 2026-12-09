@@ -113,7 +113,7 @@ describe('Step 3: Map Fields (Inline Transform Pipeline)', () => {
     await screen.findByDisplayValue('Product Catalog');
 
     // Step 2: upload workbook and select both sheets
-    await user.click(screen.getByRole('button', { name: /2\. upload & tables/i }));
+    await user.click(screen.getByRole('button', { name: /2\.\s*upload & tables/i }));
     const fileInput = screen.getByLabelText(/upload \.xlsx source files/i);
     const f1 = new File(['xlsx-a'], 'vendor_a.xlsx', {
       type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
@@ -127,7 +127,7 @@ describe('Step 3: Map Fields (Inline Transform Pipeline)', () => {
     await user.click(discCheckbox);
 
     // Step 3: Map Fields
-    await user.click(screen.getByRole('button', { name: /3\. map fields/i }));
+    await user.click(screen.getByRole('button', { name: /3\.\s*map fields/i }));
   }
 
   it('switches Source Tables while preserving independent Field Mappings and shows active Source Columns', async () => {
@@ -302,7 +302,7 @@ describe('Step 3: Map Fields (Inline Transform Pipeline)', () => {
     await screen.findByDisplayValue('Product Catalog');
 
     // Step 2: upload workbook, ignore row 2 via toggle and row 4 via manual range
-    await user.click(screen.getByRole('button', { name: /2\. upload & tables/i }));
+    await user.click(screen.getByRole('button', { name: /2\.\s*upload & tables/i }));
     const fileInput = screen.getByLabelText(/upload \.xlsx source files/i);
     await user.upload(
       fileInput,
@@ -316,7 +316,7 @@ describe('Step 3: Map Fields (Inline Transform Pipeline)', () => {
     await user.type(screen.getByLabelText(/ignore rows/i), '4');
 
     // Step 3: verify live Row 1 preview request includes manual ignore_rules
-    await user.click(screen.getByRole('button', { name: /3\. map fields/i }));
+    await user.click(screen.getByRole('button', { name: /3\.\s*map fields/i }));
 
     await waitFor(() => {
       expect(mockedApi.previewTransform).toHaveBeenCalledWith(

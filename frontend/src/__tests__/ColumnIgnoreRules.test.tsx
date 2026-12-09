@@ -179,7 +179,7 @@ describe('Column garbage-value Row Ignore Rules via cell-click popover (#14)', (
     await user.click(screen.getByRole('button', { name: /Ignore matching rows/i }));
 
     expect(screen.getByText('Status = "Subtotal"')).toBeInTheDocument();
-    expect(screen.getByRole('tab', { name: /Ignored Rows\s+2/i })).toBeInTheDocument();
+    expect(screen.getByRole('tab', { name: /Ignored Rows\s*2/i })).toBeInTheDocument();
     expect(within(row2).getByText('SKU-1').closest('td')).toHaveClass('line-through');
 
     // 2. Add second value on same column: Status = "Draft" (ignores row 4 -> total 3)
@@ -191,7 +191,7 @@ describe('Column garbage-value Row Ignore Rules via cell-click popover (#14)', (
     await user.click(within(draftDialog).getByRole('button', { name: /Ignore matching rows/i }));
 
     expect(screen.getByText('Status = "Draft"')).toBeInTheDocument();
-    expect(screen.getByRole('tab', { name: /Ignored Rows\s+3/i })).toBeInTheDocument();
+    expect(screen.getByRole('tab', { name: /Ignored Rows\s*3/i })).toBeInTheDocument();
 
     // 3. Click empty SKU cell on row 5 -> shows (empty) and 1r; adding ignores row 5 -> total 4
     const row5 = screen.getByText('missing sku').closest('tr')!;
@@ -205,7 +205,7 @@ describe('Column garbage-value Row Ignore Rules via cell-click popover (#14)', (
     await user.click(within(emptyDialog).getByRole('button', { name: /Ignore matching rows/i }));
 
     expect(screen.getByText('SKU = (empty)')).toBeInTheDocument();
-    expect(screen.getByRole('tab', { name: /Ignored Rows\s+4/i })).toBeInTheDocument();
+    expect(screen.getByRole('tab', { name: /Ignored Rows\s*4/i })).toBeInTheDocument();
 
     // Row 6 ("SKU-5") remains active (not struck through)
     const row6SkuCell = screen.getByText('SKU-5').closest('td')!;
@@ -216,7 +216,7 @@ describe('Column garbage-value Row Ignore Rules via cell-click popover (#14)', (
       screen.getByRole('button', { name: 'Remove ignore rule Status = "Subtotal"' }),
     );
     expect(screen.queryByText('Status = "Subtotal"')).not.toBeInTheDocument();
-    expect(screen.getByRole('tab', { name: /Ignored Rows\s+2/i })).toBeInTheDocument();
+    expect(screen.getByRole('tab', { name: /Ignored Rows\s*2/i })).toBeInTheDocument();
     expect(within(row2).getByText('SKU-1').closest('td')).not.toHaveClass('line-through');
   });
 
@@ -292,7 +292,7 @@ describe('Column garbage-value Row Ignore Rules via cell-click popover (#14)', (
     await user.click(within(dialog).getByRole('button', { name: /Ignore matching rows/i }));
 
     // All 3 rows in the vertically merged "Discontinued" block are ignored together
-    expect(screen.getByRole('tab', { name: /Ignored Rows\s+3/i })).toBeInTheDocument();
+    expect(screen.getByRole('tab', { name: /Ignored Rows\s*3/i })).toBeInTheDocument();
     expect(screen.getByText('SKU-1').closest('td')).toHaveClass('line-through');
     expect(screen.getByText('SKU-2').closest('td')).toHaveClass('line-through');
     expect(screen.getByText('SKU-3').closest('td')).toHaveClass('line-through');

@@ -186,7 +186,7 @@ describe('Step 4: Preview & Export', () => {
     render(<App />);
     await screen.findByDisplayValue('Unified Orders');
 
-    await user.click(screen.getByRole('button', { name: /2\. upload & tables/i }));
+    await user.click(screen.getByRole('button', { name: /2\.\s*upload & tables/i }));
     const fileInput = screen.getByLabelText(/upload \.xlsx source files/i);
     const f1 = new File(['xlsx'], 'orders_us.xlsx', {
       type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
@@ -194,7 +194,7 @@ describe('Step 4: Preview & Export', () => {
     await user.upload(fileInput, f1);
     await screen.findByText('orders_us.xlsx');
 
-    await user.click(screen.getByRole('button', { name: /4\. preview & export/i }));
+    await user.click(screen.getByRole('button', { name: /4\.\s*preview & export/i }));
   }
 
   it('renders summary metrics, paginated Output Records with inline error highlights, and invalid-row filter', async () => {
