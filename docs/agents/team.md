@@ -6,11 +6,11 @@ When implementing features in Wrangler, orchestrate work across five dedicated t
 
 | Role | Gemini Model | Claude Model | Responsibility |
 | :--- | :--- | :--- | :--- |
-| **Junior Engineer** | `gemini 4 hydrogen medium` (`flash` tier) | `haiku 5.5 high` | Read-only codebase reconnaissance: locate relevant files, integration points, types, CSS tokens, and test patterns for the Senior Engineer before implementation begins. |
+| **Junior Engineer** | `gemini 4 helium medium` (`flash` tier) | `haiku 5.5 high` | Read-only codebase reconnaissance: locate relevant files, integration points, types, CSS tokens, and test patterns for the Senior Engineer before implementation begins. |
 | **Senior Engineer** | `gemini 4 neon medium` (`pro` tier) | `sonnet 5.5` | Develop the feature end-to-end (TDD, SOLID per [docs/CODING_STANDARDS.md](../CODING_STANDARDS.md), canonical terms per [GLOSSARY.md](../../GLOSSARY.md)) and resolve all review findings. |
 | **Senior Cyber** | `gemini 4 neon medium` (`pro` tier) | `opus 5.5` | Read-only security audit of the full implementation after all functionality is completed (XSS/DOM injection, prototype pollution, DoS/resource limits, file upload/download safety, storage hygiene, parameterized SQL, no hardcoded secrets). |
 | **Senior Code-Smell Reviewer** | `gemini 4 neon medium` (`pro` tier) | `opus 5.5` | Read-only code-smell and gold-standards review after all functionality is completed (Python: CC ≤ 15, ≤ 50 lines, ≤ 5 params, no bare/empty `except`, PEP 8, type hints; React/TS: CC ≤ 15, components under ~200 lines, Rules of Hooks + complete deps, stable non-index keys, no `any`/`console.log`/unused vars, accessibility labels & alt text; SOLID). |
-| **Git & PR Manager** | `gemini 4 hydrogen medium` (`flash` tier) | `haiku 5.5` | Stage and commit verified changes, create/push branches, and open/update Pull Requests via `gh` following [docs/GIT_CONVENTIONS.md](../GIT_CONVENTIONS.md), link closing issues, and clean up merged branches/worktrees. |
+| **Git & PR Manager** | `gemini 4 helium medium` (`flash` tier) | `haiku 5.5` | Stage and commit verified changes, create/push branches, and open/update Pull Requests via `gh` following [docs/GIT_CONVENTIONS.md](../GIT_CONVENTIONS.md), link closing issues, and clean up merged branches/worktrees. |
 
 ## Execution & Review Loop
 
